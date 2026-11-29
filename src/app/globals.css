@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Marka: Instagram kimliğinden — gece laciverti + Baran mavisi + şerit sarısı */
+  --color-primary-dark: #0c1e45;
+  --color-ink: #0c1e45;
+  --color-night: #0a1838;
+  --color-primary-green: #1f4fb5;
+  --color-brand: #1f4fb5;
+  --color-brand-bright: #3d74e0;
+  --color-soft-mint: #a9c4f2;
+  --color-sage: #eaf0fa;
+  --color-bg: #f3f6fb;
+  --color-white: #ffffff;
+  --color-sky: #dce6f7;
+  --color-peach: #e4ebf7;
+  --color-lavender: #e1e6f4;
+  --color-signal: #f5b700;
+  --color-secondary: #55627a;
+  --color-border: color-mix(in oklab, var(--color-primary-dark) 10%, transparent);
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 0 rgb(12 30 69 / 0.04), 0 18px 40px -28px rgb(12 30 69 / 0.35);
+  --shadow-lift: 0 10px 24px -14px rgb(31 79 181 / 0.65);
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-h: 4.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-primary-dark);
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-soft-mint) 70%, var(--color-primary-green));
+    color: var(--color-primary-dark);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-stretch: 82%;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    font-weight: 800;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-green);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    width: min(100% - 2rem, 70rem);
+    margin-inline: auto;
+  }
+
+  .container-wide {
+    width: min(100% - 2rem, 78rem);
+    margin-inline: auto;
+  }
+
+  .text-display {
+    font-size: clamp(2.9rem, 7.2vw, 5.75rem);
+    font-family: var(--font-display);
+    font-stretch: 72%;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+    font-weight: 850;
+  }
+
+  .text-section {
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    font-family: var(--font-display);
+    font-stretch: 76%;
+    letter-spacing: -0.012em;
+    line-height: 0.98;
+    font-weight: 820;
+  }
+
+  .text-lede {
+    font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+    line-height: 1.7;
+    color: var(--color-secondary);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--color-brand);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.6rem;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--color-signal) 0 7px, transparent 7px 11px);
+  }
+
+  .surface-calm-sky {
+    background: linear-gradient(180deg, var(--color-sky) 0%, var(--color-bg) 100%);
+  }
+
+  .surface-mint-wash {
+    background:
+      radial-gradient(90% 70% at 12% 18%, color-mix(in oklab, var(--color-soft-mint) 70%, transparent), transparent 58%),
+      radial-gradient(70% 55% at 88% 8%, color-mix(in oklab, var(--color-sky) 65%, transparent), transparent 52%),
+      var(--color-bg);
+  }
+
+  .surface-lavender-wash {
+    background:
+      radial-gradient(80% 60% at 80% 20%, color-mix(in oklab, var(--color-lavender) 55%, transparent), transparent 55%),
+      radial-gradient(70% 50% at 10% 90%, color-mix(in oklab, var(--color-soft-mint) 45%, transparent), transparent 50%),
+      var(--color-bg);
+  }
+
+  .surface-organic {
+    background:
+      radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, var(--color-soft-mint) 50%, transparent), transparent 55%),
+      radial-gradient(90% 70% at 100% 10%, color-mix(in oklab, var(--color-sky) 55%, transparent), transparent 50%),
+      radial-gradient(70% 60% at 70% 100%, color-mix(in oklab, var(--color-lavender) 40%, transparent), transparent 45%),
+      var(--color-bg);
+  }
+
+  .surface-night {
+    background:
+      radial-gradient(60% 80% at 85% 0%, rgb(61 116 224 / 0.35), transparent 60%),
+      linear-gradient(180deg, var(--color-night) 0%, #10275a 100%);
+    color: #fff;
+  }
+
+  /* Şerit çizgisi: yol işaretlemesinden alınan tek vurgu */
+  .lane-x {
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--color-signal) 0 22px, transparent 22px 36px);
+  }
+
+  .lane-y {
+    width: 4px;
+    background: repeating-linear-gradient(180deg, var(--color-signal) 0 22px, transparent 22px 36px);
+  }
+
+  @keyframes lane-drive {
+    from { background-position: 0 -360px; }
+    to { background-position: 0 0; }
+  }
+
+  @keyframes road-flow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -340; }
+  }
+
+  /* Yükleme anında bir kez akar, sonra durur */
+  .road-flow {
+    animation: road-flow 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .rise-in {
+    animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lane-drive {
+    animation: lane-drive 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hairline {
+    border: 1px solid var(--color-border);
+  }
+
+  .editorial-rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-primary-dark) 18%, transparent),
+      transparent
+    );
+  }
+
+  .pb-mobile-bar {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 1024px) {
+    .pb-mobile-bar {
+      padding-bottom: 0;
+    }
+  }
+}
